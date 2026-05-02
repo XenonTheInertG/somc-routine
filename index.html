@@ -1,427 +1,174 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOMC 63 Class Routine</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #1a1a2e;
         }
-
-```
-    body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        min-height: 100vh;
-        color: #1a1a2e;
-    }
-
-    .main-wrapper {
-        max-width: 480px;
-        margin: 0 auto;
-        min-height: 100vh;
-        background: #f8f9fa;
-        box-shadow: 0 0 50px rgba(0,0,0,0.2);
-    }
-
-    .header {
-        background-image: url('https://raw.githubusercontent.com/XenonTheInertG/somc-routine/d7c2ed725eb479da992eab6b89757ed215b8c9d7/IMG_1684.jpeg');
-        background-size: cover;
-        background-position: center;
-        color: white;
-        padding: 20px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .header::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.4);
-        z-index: 1;
-    }
-
-    .header-logo {
-        width: 60px;
-        height: 60px;
-        border-radius: 12px;
-        background: white;
-        padding: 6px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        position: relative;
-        z-index: 2;
-    }
-
-    .header-content {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .header-text {
-        flex: 1;
-    }
-
-    .header h1 {
-        font-size: 24px;
-        font-weight: 700;
-        margin-bottom: 4px;
-        letter-spacing: -0.5px;
-        text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-
-    .header p {
-        font-size: 14px;
-        opacity: 0.95;
-        font-weight: 400;
-        text-shadow: 0 1px 4px rgba(0,0,0,0.3);
-    }
-
-    .container {
-        padding: 20px;
-        margin-top: -20px;
-    }
-
-    .card {
-        background: white;
-        border-radius: 20px;
-        padding: 24px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 25px rgba(0,0,0,0.12);
-    }
-
-    .card-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 20px;
-    }
-
-    .card-icon {
-        width: 40px;
-        height: 40px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-    .card-icon svg {
-        width: 22px;
-        height: 22px;
-        fill: white;
-    }
-
-    .card-title {
-        font-size: 20px;
-        font-weight: 700;
-        color: #1a1a2e;
-    }
-
-    .input-group {
-        margin-bottom: 20px;
-    }
-
-    .input-group label {
-        display: block;
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 10px;
-        color: #4a5568;
-    }
-
-    .input-group input {
-        width: 100%;
-        padding: 14px 16px;
-        font-size: 16px;
-        border: 2px solid #e2e8f0;
-        border-radius: 12px;
-        transition: all 0.3s;
-        background: #f8f9fa;
-    }
-
-    .input-group input:focus {
-        outline: none;
-        border-color: #667eea;
-        background: white;
-        box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
-    }
-
-    .info-box {
-        background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
-        padding: 18px;
-        border-radius: 14px;
-        margin-bottom: 20px;
-        border: 1px solid #d6e0ff;
-    }
-
-    .info-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-    }
-
-    .info-row:last-child {
-        margin-bottom: 0;
-    }
-
-    .info-label {
-        font-size: 14px;
-        color: #5a67d8;
-        font-weight: 500;
-    }
-
-    .badge {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 8px 18px;
-        border-radius: 20px;
-        font-size: 14px;
-        font-weight: 700;
-        box-shadow: 0 2px 8px rgba(102,126,234,0.3);
-    }
-
-    .btn {
-        width: 100%;
-        padding: 16px;
-        font-size: 16px;
-        font-weight: 600;
-        color: white;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border: none;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: all 0.3s;
-        box-shadow: 0 4px 15px rgba(102,126,234,0.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .btn:active {
-        transform: scale(0.98);
-    }
-
-    .btn.enabled {
-        background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
-        box-shadow: 0 4px 15px rgba(72,187,120,0.3);
-    }
-
-    .btn svg {
-        width: 20px;
-        height: 20px;
-        fill: white;
-    }
-
-    .day-selector {
-        display: flex;
-        gap: 8px;
-        overflow-x: auto;
-        margin-bottom: 20px;
-        padding-bottom: 5px;
-        scrollbar-width: none;
-    }
-
-    .day-selector::-webkit-scrollbar {
-        display: none;
-    }
-
-    .day-btn {
-        padding: 10px 18px;
-        border: 2px solid #e2e8f0;
-        background: white;
-        border-radius: 12px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: all 0.3s;
-        color: #4a5568;
-    }
-
-    .day-btn.active {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border-color: transparent;
-        box-shadow: 0 4px 12px rgba(102,126,234,0.3);
-    }
-
-    .day-btn.off {
-        background: #fed7d7;
-        color: #c53030;
-        border-color: #fc8181;
-    }
-
-    .class-item {
-        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-        padding: 18px;
-        border-radius: 16px;
-        margin-bottom: 14px;
-        border-left: 4px solid #667eea;
-        transition: all 0.2s;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .class-item:hover {
-        transform: translateX(4px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .class-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 10px;
-    }
-
-    .class-time {
-        font-size: 15px;
-        font-weight: 700;
-        color: #667eea;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .class-time svg {
-        width: 16px;
-        height: 16px;
-        fill: #667eea;
-    }
-
-    .type-badge {
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 11px;
-        font-weight: 700;
-        color: white;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .type-lecture { background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%); }
-    .type-tutorial { background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); }
-    .type-practical { background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%); }
-    .type-dissection { background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%); }
-    .type-demonstration { background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%); }
-
-    .class-subject {
-        font-size: 18px;
-        font-weight: 700;
-        margin: 10px 0;
-        color: #1a1a2e;
-    }
-
-    .class-details {
-        display: flex;
-        gap: 16px;
-        font-size: 13px;
-        color: #718096;
-        font-weight: 500;
-    }
-
-    .class-detail-item {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .class-detail-item svg {
-        width: 14px;
-        height: 14px;
-        fill: #a0aec0;
-    }
-
-    .empty-state {
-        text-align: center;
-        padding: 50px 20px;
-        color: #a0aec0;
-    }
-
-    .empty-state svg {
-        width: 80px;
-        height: 80px;
-        fill: #e2e8f0;
-        margin-bottom: 16px;
-    }
-
-    .empty-state-text {
-        font-size: 16px;
-        font-weight: 600;
-        color: #718096;
-    }
-
-    .footer {
-        text-align: center;
-        padding: 30px 20px;
-        color: #718096;
-        font-size: 13px;
-        background: white;
-        margin: 20px;
-        border-radius: 20px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    }
-
-    .footer-credit {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        font-weight: 700;
-    }
-</style>
-```
-
+        .main-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #f8f9fa;
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+        }
+        .header {
+            background-image: url('https://raw.githubusercontent.com/XenonTheInertG/somc-routine/d7c2ed725eb479da992eab6b89757ed215b8c9d7/IMG_1684.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+        .header-logo {
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            background: white;
+            padding: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative; z-index: 2;
+        }
+        .header-content {
+            display: flex; align-items: center; gap: 15px;
+            position: relative; z-index: 2;
+        }
+        .header-text { flex: 1; }
+        .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .header p { font-size: 14px; opacity: 0.95; font-weight: 400; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+        .container { padding: 20px; margin-top: -20px; }
+        .card {
+            background: white; border-radius: 20px; padding: 24px;
+            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(0,0,0,0.12); }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .card-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .card-icon svg { width: 22px; height: 22px; fill: white; }
+        .card-title { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #4a5568; }
+        .input-group input {
+            width: 100%; padding: 14px 16px; font-size: 16px;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            transition: all 0.3s; background: #f8f9fa;
+        }
+        .input-group input:focus {
+            outline: none; border-color: #667eea; background: white;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+        }
+        .info-box {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+            padding: 18px; border-radius: 14px; margin-bottom: 4px;
+            border: 1px solid #d6e0ff;
+        }
+        .info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { font-size: 14px; color: #5a67d8; font-weight: 500; }
+        .badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 8px 18px; border-radius: 20px;
+            font-size: 14px; font-weight: 700;
+            box-shadow: 0 2px 8px rgba(102,126,234,0.3);
+        }
+        .day-selector {
+            display: flex; gap: 8px; overflow-x: auto;
+            margin-bottom: 20px; padding-bottom: 5px; scrollbar-width: none;
+        }
+        .day-selector::-webkit-scrollbar { display: none; }
+        .day-btn {
+            padding: 10px 18px; border: 2px solid #e2e8f0;
+            background: white; border-radius: 12px; font-size: 14px;
+            font-weight: 600; cursor: pointer; white-space: nowrap;
+            transition: all 0.3s; color: #4a5568;
+        }
+        .day-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border-color: transparent;
+            box-shadow: 0 4px 12px rgba(102,126,234,0.3);
+        }
+        .day-btn.off { background: #fed7d7; color: #c53030; border-color: #fc8181; }
+        .class-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 18px; border-radius: 16px; margin-bottom: 14px;
+            border-left: 4px solid #667eea;
+            transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .class-item:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .class-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .class-time { font-size: 15px; font-weight: 700; color: #667eea; display: flex; align-items: center; gap: 6px; }
+        .class-time svg { width: 16px; height: 16px; fill: #667eea; }
+        .type-badge {
+            padding: 6px 12px; border-radius: 8px; font-size: 11px;
+            font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .type-lecture { background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%); }
+        .type-tutorial { background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); }
+        .type-practical { background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%); }
+        .type-dissection { background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%); }
+        .type-demonstration { background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%); }
+        .class-subject { font-size: 18px; font-weight: 700; margin: 10px 0; color: #1a1a2e; }
+        .class-details { display: flex; gap: 16px; font-size: 13px; color: #718096; font-weight: 500; }
+        .class-detail-item { display: flex; align-items: center; gap: 6px; }
+        .class-detail-item svg { width: 14px; height: 14px; fill: #a0aec0; }
+        .empty-state { text-align: center; padding: 50px 20px; color: #a0aec0; }
+        .empty-state svg { width: 80px; height: 80px; fill: #e2e8f0; margin-bottom: 16px; }
+        .empty-state-text { font-size: 16px; font-weight: 600; color: #718096; }
+        .footer {
+            text-align: center; padding: 30px 20px; color: #718096; font-size: 13px;
+            background: white; margin: 20px; border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .footer-credit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; font-weight: 700;
+        }
+    </style>
 </head>
 <body>
-    <div class="main-wrapper">
-        <div class="header">
-            <div class="header-content">
-                <img src="https://raw.githubusercontent.com/XenonTheInertG/somc-routine/799309361a6d8e3b078213d0435abf25b63aae0e/IMG_1682.png" alt="SOMC Logo" class="header-logo">
-                <div class="header-text">
-                    <h1>SOMC 63 Class Routine</h1>
-                    <p>Stay updated with your class timings</p>
-                </div>
+<div class="main-wrapper">
+    <div class="header">
+        <div class="header-content">
+            <img src="https://raw.githubusercontent.com/XenonTheInertG/somc-routine/799309361a6d8e3b078213d0435abf25b63aae0e/IMG_1682.png" alt="SOMC Logo" class="header-logo">
+            <div class="header-text">
+                <h1>SOMC 63 Class Routine</h1>
+                <p>Stay updated with your class timings</p>
             </div>
         </div>
+    </div>
 
-```
     <div class="container">
         <div class="card">
             <div class="card-header">
                 <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                 </div>
                 <div class="card-title">Student Information</div>
             </div>
-            
             <div class="input-group">
                 <label>Roll Number (1-255)</label>
                 <input type="number" id="rollInput" placeholder="Enter your roll number" min="1" max="255">
             </div>
-
             <div id="infoBox" style="display: none;">
                 <div class="info-box">
                     <div class="info-row">
@@ -434,25 +181,15 @@
                     </div>
                 </div>
             </div>
-
-            <button class="btn" id="notifyBtn" onclick="toggleNotifications()">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-                </svg>
-                <span id="notifyBtnText">Enable Notifications</span>
-            </button>
         </div>
 
         <div class="card">
             <div class="card-header">
                 <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
                 </div>
                 <div class="card-title">Schedule</div>
             </div>
-            
             <div class="day-selector" id="daySelector"></div>
             <div id="classList"></div>
         </div>
@@ -467,145 +204,128 @@
     let rollNumber = '';
     let batch = '';
     let anatomyBatch = '';
-    let notificationsEnabled = false;
     let selectedDay = '';
 
     const batchRanges = {
-        'A': { start: 1, end: 65 },
-        'B': { start: 66, end: 130 },
+        'A': { start: 1,   end: 65  },
+        'B': { start: 66,  end: 130 },
         'C': { start: 131, end: 195 },
         'D': { start: 196, end: 255 }
     };
 
     const anatomyBatchRanges = {
-        'A': { start: 1, end: 52 },
-        'B': { start: 53, end: 102 },
+        'A': { start: 1,   end: 52  },
+        'B': { start: 53,  end: 102 },
         'C': { start: 103, end: 152 },
         'D': { start: 153, end: 202 },
         'E': { start: 203, end: 255 }
     };
 
+    // New schedule from updated routine image
+    // Time slots: 09:00 (60 min), 10:30 (120 min), 12:30 (120 min)
     const schedule = {
         Saturday: [
-            { time: '08:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Biochemistry Tutorial', venue: 'All Batch', type: 'Tutorial' }
-            ]},
             { time: '09:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Physiology Lecture', venue: 'Gallery-2', type: 'Lecture' }
+                { batch: 'ALL', subject: 'Biochemistry Lecture', venue: 'Gallery-1', type: 'Lecture' }
             ]},
             { time: '10:30', duration: 120, classes: [
-                { batch: 'A', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'B', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'C', subject: 'Biochemistry Practical', venue: 'Lab', type: 'Practical' },
-                { batch: 'D', subject: 'Physiology Practical', venue: 'Lab', type: 'Practical' }
+                { batch: 'ALL', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' }
             ]},
             { time: '12:30', duration: 120, classes: [
+                { batch: 'A', subject: 'Physiology Tutorial',    venue: 'Tutorial Room', type: 'Tutorial'  },
+                { batch: 'C', subject: 'Physiology Practical',   venue: 'Lab',           type: 'Practical' },
+                { batch: 'B', subject: 'Biochemistry Tutorial',  venue: 'Tutorial Room', type: 'Tutorial'  },
+                { batch: 'D', subject: 'Biochemistry Practical', venue: 'Lab',           type: 'Practical' }
+            ]}
+        ],
+        Sunday: [
+            { time: '09:00', duration: 60, classes: [
+                { batch: 'ALL', subject: 'Physiology Lecture', venue: 'Gallery-1', type: 'Lecture' }
+            ]},
+            { time: '10:30', duration: 120, classes: [
                 { anatomyBatch: 'B', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'C', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'D', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'E', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'A', subject: 'Histology-A', venue: 'Histology Lab', type: 'Practical' }
+                { anatomyBatch: 'A', subject: 'Histology',          venue: 'Histology Lab',   type: 'Practical'  }
+            ]},
+            { time: '12:30', duration: 120, classes: [
+                { batch: 'A', subject: 'Biochemistry Tutorial',  venue: 'Tutorial Room', type: 'Tutorial'  },
+                { batch: 'C', subject: 'Biochemistry Practical', venue: 'Lab',           type: 'Practical' },
+                { batch: 'B', subject: 'Physiology Practical',   venue: 'Lab',           type: 'Practical' },
+                { batch: 'D', subject: 'Physiology Tutorial',    venue: 'Tutorial Room', type: 'Tutorial'  }
             ]}
         ],
-        Sunday: [
-            { time: '08:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Anatomy Demonstration', venue: 'All Batch', type: 'Demonstration' }
-            ]},
+        Monday: [
             { time: '09:00', duration: 60, classes: [
                 { batch: 'ALL', subject: 'Biochemistry Lecture', venue: 'Gallery-2', type: 'Lecture' }
             ]},
             { time: '10:30', duration: 120, classes: [
-                { batch: 'A', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'B', subject: 'Biochemistry Practical', venue: 'Lab', type: 'Practical' },
-                { batch: 'C', subject: 'Physiology Practical', venue: 'Lab', type: 'Practical' },
-                { batch: 'D', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' }
+                { batch: 'A', subject: 'Physiology Practical',   venue: 'Lab',           type: 'Practical' },
+                { batch: 'C', subject: 'Physiology Tutorial',    venue: 'Tutorial Room', type: 'Tutorial'  },
+                { batch: 'B', subject: 'Biochemistry Practical', venue: 'Lab',           type: 'Practical' },
+                { batch: 'D', subject: 'Biochemistry Tutorial',  venue: 'Tutorial Room', type: 'Tutorial'  }
             ]},
             { time: '12:30', duration: 120, classes: [
                 { anatomyBatch: 'A', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'C', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'D', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'E', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'B', subject: 'Histology-B', venue: 'Histology Lab', type: 'Practical' }
+                { anatomyBatch: 'B', subject: 'Histology',          venue: 'Histology Lab',   type: 'Practical'  }
             ]}
         ],
-        Monday: [
-            { time: '08:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Physiology Lecture', venue: 'Gallery-2', type: 'Lecture' }
+        Tuesday: [
+            { time: '09:00', duration: 60, classes: [
+                { batch: 'ALL', subject: 'Anatomy Lecture', venue: 'Gallery-2', type: 'Lecture' }
             ]},
+            { time: '10:30', duration: 120, classes: [
+                { batch: 'A', subject: 'Biochemistry Practical', venue: 'Lab',           type: 'Practical' },
+                { batch: 'C', subject: 'Biochemistry Tutorial',  venue: 'Tutorial Room', type: 'Tutorial'  },
+                { batch: 'B', subject: 'Physiology Tutorial',    venue: 'Tutorial Room', type: 'Tutorial'  },
+                { batch: 'D', subject: 'Physiology Practical',   venue: 'Lab',           type: 'Practical' }
+            ]},
+            { time: '12:30', duration: 120, classes: [
+                { anatomyBatch: 'A', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
+                { anatomyBatch: 'B', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
+                { anatomyBatch: 'D', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
+                { anatomyBatch: 'E', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
+                { anatomyBatch: 'C', subject: 'Histology',          venue: 'Histology Lab',   type: 'Practical'  }
+            ]}
+        ],
+        Wednesday: [
             { time: '09:00', duration: 60, classes: [
                 { batch: 'ALL', subject: 'Anatomy Lecture', venue: 'Gallery-1', type: 'Lecture' }
             ]},
             { time: '10:30', duration: 120, classes: [
                 { anatomyBatch: 'A', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'B', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'D', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
+                { anatomyBatch: 'C', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'E', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'C', subject: 'Histology-C', venue: 'Histology Lab', type: 'Practical' }
+                { anatomyBatch: 'D', subject: 'Histology',          venue: 'Histology Lab',   type: 'Practical'  }
             ]},
             { time: '12:30', duration: 120, classes: [
-                { batch: 'A', subject: 'Biochemistry Practical', venue: 'Lab', type: 'Practical' },
-                { batch: 'B', subject: 'Physiology Practical', venue: 'Lab', type: 'Practical' },
+                { batch: 'A', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
                 { batch: 'C', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'D', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' }
+                { batch: 'B', subject: 'Physiology Tutorial',   venue: 'Tutorial Room', type: 'Tutorial' },
+                { batch: 'D', subject: 'Physiology Tutorial',   venue: 'Tutorial Room', type: 'Tutorial' }
             ]}
         ],
-        Tuesday: [
-            { time: '08:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Anatomy Demonstration', venue: 'All Batch', type: 'Demonstration' }
-            ]},
+        Thursday: [
             { time: '09:00', duration: 60, classes: [
                 { batch: 'ALL', subject: 'Physiology Lecture', venue: 'Gallery-1', type: 'Lecture' }
             ]},
             { time: '10:30', duration: 120, classes: [
-                { anatomyBatch: 'A', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'B', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'C', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'E', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'D', subject: 'Histology-D', venue: 'Histology Lab', type: 'Practical' }
-            ]},
-            { time: '12:30', duration: 120, classes: [
-                { batch: 'A', subject: 'Physiology Practical', venue: 'Lab', type: 'Practical' },
-                { batch: 'B', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'C', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'D', subject: 'Biochemistry Practical', venue: 'Lab', type: 'Practical' }
-            ]}
-        ],
-        Wednesday: [
-            { time: '08:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Physiology Tutorial', venue: 'All Batch', type: 'Tutorial' }
-            ]},
-            { time: '09:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Biochemistry Lecture', venue: 'Gallery-2', type: 'Lecture' }
-            ]},
-            { time: '10:30', duration: 120, classes: [
-                { batch: 'A', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'C', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
+                { batch: 'A', subject: 'Physiology Tutorial',   venue: 'Tutorial Room', type: 'Tutorial' },
+                { batch: 'C', subject: 'Physiology Tutorial',   venue: 'Tutorial Room', type: 'Tutorial' },
                 { batch: 'B', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
                 { batch: 'D', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' }
             ]},
             { time: '12:30', duration: 120, classes: [
+                { anatomyBatch: 'A', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'B', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'C', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
                 { anatomyBatch: 'D', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'E', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' },
-                { anatomyBatch: 'A', subject: 'Histology-A', venue: 'Histology Lab', type: 'Practical' }
-            ]}
-        ],
-        Thursday: [
-            { time: '08:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Biochemistry Lecture', venue: 'Gallery-3', type: 'Lecture' }
-            ]},
-            { time: '09:00', duration: 60, classes: [
-                { batch: 'ALL', subject: 'Anatomy Lecture', venue: 'Gallery-2', type: 'Lecture' }
-            ]},
-            { time: '10:30', duration: 120, classes: [
-                { batch: 'ALL', subject: 'Anatomy Dissection', venue: 'Dissection Hall', type: 'Dissection' }
-            ]},
-            { time: '12:30', duration: 120, classes: [
-                { batch: 'B', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'D', subject: 'Physiology Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'A', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' },
-                { batch: 'C', subject: 'Biochemistry Tutorial', venue: 'Tutorial Room', type: 'Tutorial' }
+                { anatomyBatch: 'E', subject: 'Histology',          venue: 'Histology Lab',   type: 'Practical'  }
             ]}
         ],
         Friday: []
@@ -617,17 +337,15 @@
             document.getElementById('rollInput').value = saved;
             handleRollChange(saved);
         }
-
-        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
         const today = days[new Date().getDay()];
         selectedDay = today;
-
         createDaySelector();
         updateSchedule();
     }
 
     function createDaySelector() {
-        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
         const container = document.getElementById('daySelector');
         container.innerHTML = days.map(day => {
             const isOff = day === 'Friday';
@@ -650,29 +368,17 @@
     function handleRollChange(value) {
         rollNumber = value;
         const rollNum = parseInt(value);
-
         if (isNaN(rollNum) || rollNum < 1 || rollNum > 255) {
             document.getElementById('infoBox').style.display = 'none';
-            batch = '';
-            anatomyBatch = '';
-            updateSchedule();
-            return;
+            batch = ''; anatomyBatch = '';
+            updateSchedule(); return;
         }
-
         for (const [letter, range] of Object.entries(batchRanges)) {
-            if (rollNum >= range.start && rollNum <= range.end) {
-                batch = letter;
-                break;
-            }
+            if (rollNum >= range.start && rollNum <= range.end) { batch = letter; break; }
         }
-
         for (const [letter, range] of Object.entries(anatomyBatchRanges)) {
-            if (rollNum >= range.start && rollNum <= range.end) {
-                anatomyBatch = letter;
-                break;
-            }
+            if (rollNum >= range.start && rollNum <= range.end) { anatomyBatch = letter; break; }
         }
-
         if (batch && anatomyBatch) {
             document.getElementById('batchBadge').textContent = batch;
             document.getElementById('anatomyBadge').textContent = anatomyBatch;
@@ -684,34 +390,24 @@
 
     function updateSchedule() {
         const container = document.getElementById('classList');
-        
         if (!batch || !anatomyBatch) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
                     <div class="empty-state-text">Enter your roll number to see your schedule</div>
-                </div>
-            `;
+                </div>`;
             return;
         }
-
         if (selectedDay === 'Friday') {
             container.innerHTML = `
                 <div class="empty-state">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
                     <div class="empty-state-text">Friday is off - No classes today!</div>
-                </div>
-            `;
+                </div>`;
             return;
         }
-
         const daySchedule = schedule[selectedDay] || [];
         let html = '';
-
         daySchedule.forEach(slot => {
             slot.classes.forEach(cls => {
                 if (cls.batch === 'ALL' || cls.batch === batch || cls.anatomyBatch === anatomyBatch) {
@@ -719,9 +415,7 @@
                         <div class="class-item">
                             <div class="class-header">
                                 <span class="class-time">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-                                    </svg>
+                                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                                     ${formatTime(slot.time)}
                                 </span>
                                 <span class="type-badge type-${cls.type.toLowerCase()}">${cls.type}</span>
@@ -729,32 +423,23 @@
                             <div class="class-subject">${cls.subject}</div>
                             <div class="class-details">
                                 <span class="class-detail-item">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                                    </svg>
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                     ${cls.venue}
                                 </span>
                                 <span class="class-detail-item">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-                                    </svg>
+                                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                                     ${slot.duration} min
                                 </span>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 }
             });
         });
-
         container.innerHTML = html || `
             <div class="empty-state">
-                <svg viewBox="0 0 24 24">
-                    <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
                 <div class="empty-state-text">No classes scheduled for ${selectedDay}</div>
-            </div>
-        `;
+            </div>`;
     }
 
     function formatTime(time) {
@@ -764,39 +449,7 @@
         return `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
     }
 
-    function toggleNotifications() {
-        if (!batch || !anatomyBatch) {
-            alert('Please enter your roll number first!');
-            return;
-        }
-
-        notificationsEnabled = !notificationsEnabled;
-        const btn = document.getElementById('notifyBtn');
-        const btnText = document.getElementById('notifyBtnText');
-        
-        if (notificationsEnabled) {
-            btnText.textContent = 'Notifications Enabled';
-            btn.classList.add('enabled');
-            
-            if ('Notification' in window) {
-                Notification.requestPermission().then(permission => {
-                    if (permission === 'granted') {
-                        new Notification('Class Reminders Active', {
-                            body: 'You will receive notifications before your classes',
-                            icon: 'https://raw.githubusercontent.com/XenonTheInertG/somc-routine/799309361a6d8e3b078213d0435abf25b63aae0e/IMG_1682.png'
-                        });
-                    }
-                });
-            }
-        } else {
-            btnText.textContent = 'Enable Notifications';
-            btn.classList.remove('enabled');
-        }
-    }
-
     init();
 </script>
-```
-
 </body>
 </html>
